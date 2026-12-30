@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-    <title>Relaxing Pomodoro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Chillodoro</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body data-mode="night" data-char="awake">
@@ -52,11 +52,11 @@
 
     <div id="taskCard">
         <div class="tcTitle" id="taskToggle">Today</div>
-        <form id="taskForm"><input id="taskInput" placeholder="add a task…" autocomplete="off"><button type="submit">+</button></form>
+        <form id="taskForm"><input id="taskInput" placeholder="add a task…" autocomplete="off" maxlength="200" aria-label="Add a task"><button type="submit">+</button></form>
         <ul id="taskList"></ul>
     </div>
     
-    <svg id="room" viewBox="0 0 1621 903" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Relaxing Pomodoro">
+    <svg id="room" viewBox="0 0 1621 903" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Chillodoro">
         <defs>
             <radialGradient id="gl">
                 <stop offset="0" stop-color="#ffc766" stop-opacity=".55"/>
