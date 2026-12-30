@@ -165,16 +165,47 @@ renderPomo();
 
 // Task list 
 let tasks = [];
-try { tasks = JSON.parse(localStorage.getItem("tasks") || "[]"); } catch (e) {}
+try {
+    const parsed = JSON.parse(localStorage.getItem("tasks") || "[]");
+    if (Array.isArray(parsed)) {
+        tasks = parsed
+            .filter(t => t && typeof t.text === "string" && typeof t.done === "boolean")
+            .map(t => ({ text: t.text.slice(0, 200), done: t.done }));
+    }
+} catch (e) {}
 const saveTasks = () => { try { localStorage.setItem("tasks", JSON.stringify(tasks)); } catch (e) {} };
 
 function renderTasks() {
-    $("#taskList").innerHTML = tasks.map((t, i) => `<li class="${t.done ? "done" : ""}"><button class="chk" data-i="${i}">${t.done ? "✓" : ""}</button><span>${t.text}</span><button class="rm" data-i="${i}">×</button></li>`).join("") || '<li class="empty">nothing on the list yet</li>';
+    const list = $("#taskList");
+    list.textContent = "";
+    if (!tasks.length) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "nothing on the list yet";
+        list.appendChild(empty);
+        return;
+    }
+    tasks.forEach((t, i) => {
+        const li = document.createElement("li");
+        if (t.done) li.className = "done";
+        const chk = document.createElement("button");
+        chk.className = "chk";
+        chk.dataset.i = i;
+        chk.textContent = t.done ? "✓" : "";
+        const label = document.createElement("span");
+        label.textContent = t.text;
+        const rm = document.createElement("button");
+        rm.className = "rm";
+        rm.dataset.i = i;
+        rm.textContent = "×";
+        li.append(chk, label, rm);
+        list.appendChild(li);
+    });
 }
 
 $("#taskForm").onsubmit = e => {
     e.preventDefault();
-    const v = $("#taskInput").value.trim();
+    const v = $("#taskInput").value.trim().slice(0, 200);
     if (!v) return;
     tasks.push({ text: v, done: false });
     $("#taskInput").value = "";
